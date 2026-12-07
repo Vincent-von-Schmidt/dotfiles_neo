@@ -7,6 +7,7 @@
 #### misc
 - tldr
 - xone
+- kitty
 
 #### NeoVim
 - neovim
@@ -26,3 +27,12 @@
 - qpwgraph
 - noise-suppression-for-voice
 - lsp-plugins
+
+#### Window Management
+- hyprland
+- hyprpaper
+- waybar
+- hyprlauncher
+- hyprpolkitagent
+- xdp-desktop-portal
+- xdp-desktop-portal-hyprland
