@@ -36,3 +36,6 @@
 - hyprpolkitagent
 - xdp-desktop-portal
 - xdp-desktop-portal-hyprland
+- hyprcursor
+- bibata-cursor-theme-bin
+- hyprshot
