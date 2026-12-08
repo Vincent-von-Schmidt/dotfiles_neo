@@ -46,6 +46,8 @@ window#waybar {
 #workspaces button {
     min-width:      15px;
     min-height:     15px;
+    border:         1px solid @bg_sec;
+    border-radius:  4px;
 }
 
 #workspaces button.active {
@@ -57,6 +59,8 @@ window#waybar {
 #taskbar button {
     min-width:      15px;
     min-height:     15px;
+    border:         1px solid @bg_sec;
+    border-radius:  4px;
 }
 
 #taskbar button.active {

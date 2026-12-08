@@ -83,3 +83,12 @@ hl.window_rule({
     workspace = "name:V"
 })
 
+hl.window_rule({
+    name = "bitwarden",
+    match = {
+        class = "firefox",
+        title = "Extension: (Bitwarden Password Manager) - Bitwarden — Mozilla Firefox"
+    },
+    float = true
+})
+
