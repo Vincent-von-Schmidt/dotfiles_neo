@@ -12,3 +12,13 @@ for i = 1, 10 do
     })
 end
 
+hl.workspace_rule({
+    workspace   = "name:D1",
+    monitor     = "DP-2" ,
+})
+
+hl.workspace_rule({
+    workspace   = "name:D2",
+    monitor     = "HDMI-A-1" ,
+})
+

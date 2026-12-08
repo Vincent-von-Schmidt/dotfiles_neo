@@ -29,15 +29,27 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
+-- vertical workspace
 hl.bind(mainMod .. " + plus", hl.dsp.focus({ workspace = "name:V" }))
+hl.bind(mainMod .. " + SHIFT + plus" , hl.dsp.window.move({ workspace = "name:V" }))
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- show desktop
+local show_desktop_toggle = false
+local active_workspace = "1" 
+hl.bind(mainMod .. " + D", function() 
+    if show_desktop_toggle then
+        hl.dispatch(hl.dsp.focus({ workspace = "name:V"  }))
+        hl.dispatch(hl.dsp.focus({ workspace = active_workspace }))
+        show_desktop_toggle = false
+    else
+        hl.dispatch(hl.dsp.focus({ monitor = "DP-2" }))
+        active_workspace = hl.get_active_workspace()
 
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+        hl.dispatch(hl.dsp.focus({ workspace = "name:D2" }))
+        hl.dispatch(hl.dsp.focus({ workspace = "name:D1" }))
+        show_desktop_toggle = true
+    end
+end)
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
