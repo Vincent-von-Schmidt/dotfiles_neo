@@ -39,3 +39,4 @@
 - hyprcursor
 - bibata-cursor-theme-bin
 - hyprshot
+- qt6ct-kde

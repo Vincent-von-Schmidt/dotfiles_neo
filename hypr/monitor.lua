@@ -12,6 +12,8 @@ hl.monitor({
         transform = 1,
         position  = "0x0",
         scale     = "auto",
+        cm        = "auto",
+        sdrbrightness = "0.5",
 })
 
 -- fallback
