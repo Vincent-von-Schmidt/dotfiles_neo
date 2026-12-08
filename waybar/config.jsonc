@@ -28,17 +28,12 @@
     "format": "{title}",
     "max-length": 30,
   },
-  "mpris": {
-	  "format": "{dynamic}",
-	  "format-paused": "<i>{dynamic}</i>",
-	  "max-length": 20,
-  },
   "tray": {
-    "icon-size": 14,
+    "icon-size": 15,
     "spacing": 8
   },
   "wireplumber#sink": {
-    "format": "vol: {volume}%",
+    "format": "{volume}%",
     "format-muted": "vol: mut",
     "on-click": "pwvucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",

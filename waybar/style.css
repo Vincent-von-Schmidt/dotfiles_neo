@@ -1,6 +1,7 @@
 /* color */
 @define-color bg_main   rgba(32, 35, 38, 255);
 @define-color content   rgba(255, 255, 255, 255);
+@define-color active    #5e2028ee;
 
 * {
     text-shadow:    none;
@@ -19,12 +20,15 @@ window#waybar {
 }
 
 #workspaces button {
-    min-width:      20px;
-    min-height:     20px;
+    margin:         4px;
+    min-width:      15px;
+    min-height:     15px;
 }
 
 #workspaces button.active {
-    background:     #5e2028ee;
+    background:     @active;
+    border:         1px solid @active;
+    border-radius:  4px;
 }
 
 #clock {
