@@ -1,5 +1,6 @@
 /* color */
 @define-color bg_main   rgba(32, 35, 38, 255);
+@define-color bg_sec    rgba(52, 55, 58, 255);
 @define-color content   rgba(255, 255, 255, 255);
 @define-color active    #5e2028ee;
 
@@ -19,8 +20,30 @@ window#waybar {
     padding:        5px;
 }
 
+.modules-left {
+    margin: 4px;
+    background:     @bg_sec;
+    border:         1px solid @bg_sec;
+    border-radius:  4px;
+}
+
+.modules-center {
+    margin: 4px;
+    background:     @bg_sec;
+    border:         1px solid @bg_sec;
+    border-radius:  4px;
+}
+
+.modules-right {
+    margin: 4px;
+    background:     @bg_sec;
+    border:         1px solid @bg_sec;
+    border-radius:  4px;
+    padding-right:  10px;
+    padding-left:   10px;
+}
+
 #workspaces button {
-    margin:         4px;
     min-width:      15px;
     min-height:     15px;
 }
@@ -31,6 +54,13 @@ window#waybar {
     border-radius:  4px;
 }
 
-#clock {
-    padding-right:  10px;
+#taskbar button {
+    min-width:      15px;
+    min-height:     15px;
+}
+
+#taskbar button.active {
+    background:     @active;
+    border:         1px solid @active;
+    border-radius:  4px;
 }
