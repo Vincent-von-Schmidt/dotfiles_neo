@@ -1,0 +1,32 @@
+/* color */
+@define-color bg_main   rgba(32, 35, 38, 255);
+@define-color content   rgba(255, 255, 255, 255);
+
+* {
+    text-shadow:    none;
+    box-shadow:     none;
+    border:         none;
+    border-radius:  0;
+    font-family:    "JetBrainsMono Nerd Font";
+    font-weight:    600;
+    font-size:      12.7px;
+}
+
+window#waybar {
+    background:     @bg_main;
+    color:          @content;
+    padding:        5px;
+}
+
+#workspaces button {
+    min-width:      20px;
+    min-height:     20px;
+}
+
+#workspaces button.active {
+    background:     #5e2028ee;
+}
+
+#clock {
+    padding-right:  10px;
+}
