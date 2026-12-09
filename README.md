@@ -27,6 +27,7 @@
 - qpwgraph
 - noise-suppression-for-voice
 - lsp-plugins
+- pwvucontrol
 
 #### Window Management
 - hyprland
