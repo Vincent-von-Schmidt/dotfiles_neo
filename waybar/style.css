@@ -68,3 +68,6 @@ window#waybar {
     border:         1px solid @active;
     border-radius:  4px;
 }
+
+#bluetooth-menu {
+}

@@ -1,56 +1,80 @@
 {
-  "output": "HDMI-A-1",
-  "layer": "top",
-  "position": "bottom",
-  "height": 30,
-  "spacing": 8,
-  "margin-left": 0,
-  "margin-right": 0,
-  "passthrough": false, 
-  "modules-left": [
-    "hyprland/workspaces",
-  ],
-  "modules-center": [
-    "wlr/taskbar"
-  ],
-  "modules-right": [
-    "tray",
-    "wireplumber#sink",
-    "clock"
-  ],
-  "hyprland/workspaces": {
-    "disable-scroll": true,
-    "active-only": false,
-    "all-outputs": true,
-    "warp-on-scroll": false,
-  },
-  "hyprland/window": {
-    "format": "{title}",
-    "max-length": 30,
-  },
-  "wlr/taskbar" : {
-      "all-outputs": true,
-  }, 
-  "tray": {
-    "icon-size": 15,
-    "spacing": 8
-  },
-  "wireplumber#sink": {
-    "format": "{volume}%",
-    "format-muted": "vol: mut",
-    "on-click": "pwvucontrol",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "scroll-step": 5,
-    "max-volume": 150
-  },
-  "wireplumber#source": {
-    "node-type": "Audio/Source",
-    "format": "mic: {volume}%",
-    "format-muted": "mic: mut",
-    "on-click": "pwvucontrol",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-    "scroll-step": 5,
-    "max-volume": 150
-  },
+    "output": "HDMI-A-1",
+    "layer": "top",
+    "position": "bottom",
+    "height": 30,
+    "spacing": 8,
+    "margin-left": 0,
+    "margin-right": 0,
+    "passthrough": false, 
+    "modules-left": [
+        "hyprland/workspaces",
+    ],
+    "modules-center": [
+        "wlr/taskbar"
+    ],
+    "modules-right": [
+        "tray",
+        "wireplumber#sink",
+        "clock"
+    ],
+    "group/bluetooth": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 500,
+            "transition-left-to-right": false,
+            "children-class": "bluetooth-menu",
+        },
+        "modules": [
+            "bluetooth",
+            "custom/headphones",
+            "custom/earbuds"
+        ]
+    },
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "active-only": false,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 30,
+    },
+    "wlr/taskbar" : {
+        "all-outputs": true,
+    }, 
+    "bluetooth": {
+        "format": "",
+    },
+    "custom/headphones": {
+        "format": "  ",
+        "tooltip": "WH-1000XM5",
+    },
+    "custom/earbuds": {
+        "format": " 󱡏 ",
+        "tooltip": "Pixel Buds Pro 2",
+    }, 
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+    "wireplumber#sink": {
+        "format": "{volume}%",
+        "format-muted": "vol: mut",
+        "on-click": "pwvucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5,
+        "max-volume": 150
+    },
+    "wireplumber#source": {
+        "node-type": "Audio/Source",
+        "format": "mic: {volume}%",
+        "format-muted": "mic: mut",
+        "on-click": "pwvucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "scroll-step": 5,
+        "max-volume": 150
+    },
 }
 

@@ -83,12 +83,30 @@ hl.window_rule({
     workspace = "name:V"
 })
 
-hl.window_rule({
-    name = "bitwarden",
-    match = {
-        class = "firefox",
-        title = "Extension: (Bitwarden Password Manager) - Bitwarden — Mozilla Firefox"
-    },
-    float = true
-})
+-- TODO
+-- hl.window_rule({
+--     name = "bitwarden",
+--     match = {
+--         class = "firefox",
+--         title = "Extension: (Bitwarden Password Manager) - Bitwarden — Mozilla Firefox"
+--     },
+--     float = true
+-- })
+
+-- ::: TODO:::
+-- move fullscreen windows to main monitor
+-- local fullscreen_toggle = false
+-- local fullscreen_workspace = "1"
+-- hl.on("window.fullscreen", function(w)
+--     if fullscreen_toggle then
+--         hl.dispatch(hl.dsp.window.move({ window = w, workspace = fullscreen_workspace }))
+--         hl.dispatch(hl.dsp.focus({ workspace = "name:V" }))
+--         hl.dispatch(hl.dsp.focus({ workspace = fullscreen_workspace }))
+--         fullscreen_toggle = false
+--     else
+--         fullscreen_workspace = w.workspace
+--         hl.dispatch(hl.dsp.window.move({ window = w, workspace = "name:F" }))
+--         fullscreen_toggle = true
+--     end
+-- end)
 

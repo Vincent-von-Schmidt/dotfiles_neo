@@ -4,22 +4,27 @@ local menu        = "hyprlauncher"
 
 local mainMod = "ALT" -- Sets "Windows" key as main modifier
 
--- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal, { 
+    float = true,
+    size = { "monitor_w / 2", "monitor_h / 2" }
+}))
+
 local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
--- closeWindowBind:set_enabled(false)
+
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -30,7 +35,16 @@ for i = 1, 10 do
 end
 
 -- vertical workspace
-hl.bind(mainMod .. " + plus", hl.dsp.focus({ workspace = "name:V" }))
+local focus_vertical_toggle = false
+hl.bind(mainMod .. " + plus", function()
+    if focus_vertical_toggle then
+        hl.dispatch(hl.dsp.focus({ last = true }))
+        focus_vertical_toggle = false
+    else
+        hl.dispatch(hl.dsp.focus({ workspace = "name:V" }))
+        focus_vertical_toggle = true
+    end
+end)
 hl.bind(mainMod .. " + SHIFT + plus" , hl.dsp.window.move({ workspace = "name:V" }))
 
 -- show desktop
