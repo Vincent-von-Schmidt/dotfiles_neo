@@ -58,19 +58,19 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "steam-friend-list",
+    name = "steam-settings",
     match = {
         class = "steam",
-        title = "Friends List"
+        title = "Steam Settings"
     },
     float = true
 })
 
 hl.window_rule({
-    name = "steam-settings",
+    name = "steam-floating",
     match = {
         class = "steam",
-        title = "Steam Settings"
+        title = "negative:^.*Steam.*$" 
     },
     float = true
 })

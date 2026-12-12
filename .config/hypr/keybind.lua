@@ -18,7 +18,9 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+
+-- launcher
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show combi -modes combi -combi-modes \"drun,calc\""))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))

@@ -33,7 +33,6 @@
 - hyprland
 - hyprpaper
 - waybar
-- hyprlauncher
 - hyprpolkitagent
 - xdp-desktop-portal
 - xdp-desktop-portal-hyprland
@@ -41,3 +40,5 @@
 - bibata-cursor-theme-bin
 - hyprshot
 - qt6ct-kde
+- rofi
+- rofi-calc
