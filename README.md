@@ -32,7 +32,7 @@
 #### Window Management
 - hyprland
 - hyprpaper
-- waybar
+- quickshell
 - hyprpolkitagent
 - xdp-desktop-portal
 - xdp-desktop-portal-hyprland
