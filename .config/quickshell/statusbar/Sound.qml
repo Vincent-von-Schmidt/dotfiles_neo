@@ -5,11 +5,12 @@ import QtQuick
 Text {
     id: root
 
+    required property var theme
     readonly property PwNode sink: Pipewire.defaultAudioSink
 
-    color: Theme.color.text_primary
-    font.family: Theme.font.family
-    font.pixelSize: Theme.font.size
+    color: theme.color.text_primary
+    font.family: theme.font.family
+    font.pixelSize: theme.font.size
 
     text: {
         if (!sink?.ready || !sink.audio)

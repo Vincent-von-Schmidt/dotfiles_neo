@@ -5,7 +5,9 @@ import QtQuick
 Rectangle {
     id: root
 
-    color: Theme.color.background_sec
+    required property var theme
+
+    color: theme.color.background_sec
     height: 24
     width: workspaces.width
     radius: 4
@@ -21,7 +23,7 @@ Rectangle {
 
                 required property var modelData
 
-                color: modelData.focused ? Theme.color.active : Theme.color.background_sec
+                color: modelData.focused ? root.theme.color.active : root.theme.color.background_sec
                 height: root.height
                 width: root.height
                 radius: 4
@@ -29,9 +31,9 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: workspace.modelData.name
-                    color: Theme.color.text_primary
-                    font.family: Theme.font.family
-                    font.pixelSize: Theme.font.size
+                    color: root.theme.color.text_primary
+                    font.family: root.theme.font.family
+                    font.pixelSize: root.theme.font.size
                     font.bold: workspace.modelData.focused
                 }
 

@@ -40,5 +40,4 @@
 - bibata-cursor-theme-bin
 - hyprshot
 - qt6ct-kde
-- rofi
-- rofi-calc
+- dunst

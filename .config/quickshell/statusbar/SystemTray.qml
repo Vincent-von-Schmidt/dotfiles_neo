@@ -8,7 +8,9 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
-    color: Theme.color.background_sec
+    required property var theme
+
+    color: theme.color.background_sec
     height: 24
     width: trayIcons.width
     radius: 4
