@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import QtQuick
 
 Scope {
@@ -15,6 +16,8 @@ Scope {
         PanelWindow {
             required property var modelData
             screen: modelData
+
+            WlrLayershell.layer: WlrLayer.Bottom
 
             anchors {
                 bottom : true
@@ -62,6 +65,10 @@ Scope {
                     theme: root.theme
 
                     SystemTray {
+                        theme: root.theme
+                    }
+
+                    BluetoothTray {
                         theme: root.theme
                     }
 

@@ -21,5 +21,7 @@ Singleton {
         readonly property color active:          "#5e2028"
         readonly property color text_primary:    "#ffffff"
         readonly property color text_muted:      "#5c5f62"
+        readonly property color connected:       "#0c752a"
+        readonly property color disconnected:    this.active
     }
 }

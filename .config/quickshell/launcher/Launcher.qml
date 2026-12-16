@@ -35,7 +35,7 @@ Scope {
 
             return allApplications.filter(app =>
                 (app.name && app.name.toLowerCase().includes(query)) ||
-                (app.genericName && app. genericName.toLowerCase().includes(query)) ||
+                (app.genericName && app.genericName.toLowerCase().includes(query)) ||
                 (app.keywords && app.keywords.some(keyword => keyword.toLowerCase().includes(query))) ||
                 (app.categories && app.categories.some(category => category.toLowerCase().includes(query)))
             ).sort((a, b) => {
