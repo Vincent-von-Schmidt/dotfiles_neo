@@ -16,6 +16,10 @@ Scope {
 
         function toggle(): void {
             launcher.visible = !launcher.visible
+
+            // select query if query exists at launch
+            if (searchInput.text != "")
+                searchInput.selectAll()
         }
     }
 
