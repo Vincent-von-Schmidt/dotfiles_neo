@@ -7,7 +7,7 @@
 #### misc
 - tldr
 - xone
-- kitty
+- alacritty
 
 #### NeoVim
 - neovim
