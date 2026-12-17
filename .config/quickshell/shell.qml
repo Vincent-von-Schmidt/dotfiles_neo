@@ -7,8 +7,18 @@ import Quickshell.Io
 import QtQuick
 import "statusbar"
 import "launcher"
+import "notifications"
 
 Scope {
-    Bar { theme: Theme }
+    Bar { 
+        theme: Theme
+        // preferredScreen: "HDMI-A-1"
+    }
+
     Launcher { theme: Theme }
+
+    NotificationPopup { 
+        theme: Theme
+        preferredScreen: "HDMI-A-1"
+    }
 }

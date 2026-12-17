@@ -10,6 +10,11 @@ Scope {
 
     required property var theme
     property int selectedIndex: 0
+    readonly property var mathPattern: /^([-+/*]*\(?\d+(\.\d+)?\)?)+$/
+
+    function isMathCheck(query: string): bool {
+        return mathPattern.test(query)
+    }
 
     IpcHandler {
         target: "launcher"

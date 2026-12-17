@@ -7,11 +7,19 @@ Scope {
     id: root
 
     required property var theme
+    property string preferredScreen: ""
 
     TimeData { id: timeData }
 
     Variants {
-        model: Quickshell.screens;
+        model: {
+            const screens = Quickshell.screens;
+
+            if (root.preferredScreen === "")
+                return screens;
+
+            return screens.filter(screen => screen.name === root.preferredScreen);
+        } 
 
         PanelWindow {
             required property var modelData
