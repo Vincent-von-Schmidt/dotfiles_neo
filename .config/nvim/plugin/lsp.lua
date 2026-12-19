@@ -6,7 +6,9 @@ vim.pack.add({
 vim.lsp.enable({
     "clangd",
     "tsserver",
-    "pyright"
+    "pyright",
+    "rust-analyzer",
+    "qmlls"
 })
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()

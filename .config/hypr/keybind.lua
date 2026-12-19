@@ -1,4 +1,4 @@
-local terminal    = "kitty"
+local terminal    = "alacritty"
 local fileManager = "dolphin"
 local menu        = "hyprlauncher"
 
@@ -20,7 +20,8 @@ hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
 -- launcher
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show combi -modes combi -combi-modes \"drun,calc\""))
+-- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show combi -modes combi -combi-modes \"drun,calc\""))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))

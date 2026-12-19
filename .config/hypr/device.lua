@@ -16,6 +16,12 @@ hl.config({
     },
 })
 
+hl.config({
+    cursor = {
+        hide_on_touch = false,
+    },
+})
+
 -- Example per-device config
 -- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
