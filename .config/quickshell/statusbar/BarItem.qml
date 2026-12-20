@@ -8,6 +8,7 @@ Rectangle {
 
     required property var theme
     property bool isLock: false
+    property bool interactive: true
 
     implicitHeight: 30
     color: root.theme.color.background_main
@@ -27,6 +28,7 @@ Rectangle {
             Workspaces {
                 theme: root.theme
                 anchors.verticalCenter: parent.verticalCenter
+                interactive: root.interactive
             }
         }
     }
@@ -50,10 +52,12 @@ Rectangle {
 
             SystemTray {
                 theme: root.theme
+                interactive: root.interactive
             }
 
             BluetoothTray {
                 theme: root.theme
+                interactive: root.interactive
             }
 
             Sound {

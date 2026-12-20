@@ -6,6 +6,7 @@ Rectangle {
     id: root
 
     required property var theme
+    property bool interactive: true
 
     color: theme.color.background_sec
     height: 24
@@ -38,6 +39,7 @@ Rectangle {
                 }
 
                 MouseArea {
+                    enabled: root.interactive
                     anchors.fill: parent
                     onClicked: workspace.modelData.activate()
                 }

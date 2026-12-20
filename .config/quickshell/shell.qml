@@ -22,14 +22,14 @@ Scope {
 
     Bar { 
         theme: Theme
-        preferredScreen: "eDP-1"
+        preferredScreen: Theme.config.statusbarScreen
     }
 
     Launcher { theme: Theme }
 
     NotificationPopup { 
         theme: Theme
-        preferredScreen: "eDP-1"
+        preferredScreen: Theme.config.notificationScreen
     }
 
     LockContext {

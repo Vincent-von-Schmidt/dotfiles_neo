@@ -8,6 +8,7 @@ Scope {
 
     required property var theme
     property string preferredScreen: ""
+    property bool interactive: true
 
     TimeData { id: timeData }
 
@@ -37,6 +38,7 @@ Scope {
                 id: barItem
                 theme: root.theme
                 anchors.fill: parent
+                interactive: root.interactive
             }
 
             implicitHeight: barItem.implicitHeight

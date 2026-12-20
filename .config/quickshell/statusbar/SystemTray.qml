@@ -9,6 +9,7 @@ Rectangle {
     id: root
 
     required property var theme
+    property bool interactive: true
 
     color: theme.color.background_sec
     height: 24
@@ -26,6 +27,8 @@ Rectangle {
             MouseArea {
                 id: trayDelegate
                 required property SystemTrayItem modelData
+
+                enabled: root.interactive
 
                 Layout.preferredWidth: 24
                 Layout.preferredHeight: 24

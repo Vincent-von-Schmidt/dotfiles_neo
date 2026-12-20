@@ -19,23 +19,23 @@ Rectangle {
     // main screen
     Image {
         anchors.fill: parent
-        source: "file:///home/vincent/Pictures/sea_island.jpg"
+        source: root.theme.config.wallpaper_screen01
         fillMode: Image.PreserveAspectCrop
-        visible: screen.name === "eDP-1"
+        visible: screen.name === root.theme.config.name_screen01
     }
 
     // secondary screen
     Image {
         anchors.fill: parent
-        source: "file:///home/vincent/Pictures/mountain_fog.png"
+        source: root.theme.config.wallpaper_screen02
         fillMode: Image.PreserveAspectCrop
-        visible: screen.name === "DP-1"
+        visible: screen.name === root.theme.config.name_screen02
     }
 
-	Button {
-		text: "Its not working, let me out"
-		onClicked: context.unlocked();
-	}
+	// Button {
+	// 	text: "Its not working, let me out"
+	// 	onClicked: context.unlocked();
+	// }
 
     Rectangle {
         anchors {
@@ -45,12 +45,17 @@ Rectangle {
 
         color: root.theme.color.background_main
         border.color: root.theme.color.active
-        border.width: 1
+        border.width: 2
         width: 500
         height: 150
         radius: 4
 
-        visible: screen.name === "eDP-1"
+        visible: {
+            if (root.theme.config.lockLoginScreen === "")
+                return true;
+
+            return screen.name === root.theme.config.lockLoginScreen
+        }
 
         ColumnLayout {
             anchors.fill: parent
@@ -131,7 +136,7 @@ Rectangle {
 	// 	// Uncommenting this will make the password entry invisible except on the active monitor.
 	// 	// visible: Window.active
 
-    //     visible: screen.name === "eDP-1"
+    //     visible: screen.name === "DP-2"
 
 	// 	anchors {
 	// 		horizontalCenter: parent.horizontalCenter
@@ -192,12 +197,18 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
 
-        visible: screen.name === "eDP-1"
+        visible: {
+            if (root.theme.config.lockStatusbarScreen === "")
+                return true;
+
+            return screen.name === root.theme.config.lockStatusbarScreen
+        }
 
         BarItem {
             id: barItem
             theme: root.theme
             isLock: true
+            interactive: false
 
             anchors.fill: parent
             implicitWidth: parent.implicitWidth

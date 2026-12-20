@@ -9,6 +9,7 @@ Rectangle {
     id: root
 
     required property var theme
+    property bool interactive: true
 
     color: "transparent"
     height: 24
@@ -57,6 +58,7 @@ Rectangle {
                 MouseArea {
                     id: clickableArea
 
+                    enabled: root.interactive
                     anchors.fill: parent
 
                     cursorShape: Qt.PointingHandCursor
