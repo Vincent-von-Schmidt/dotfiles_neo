@@ -7,6 +7,7 @@ Text {
 
     required property var theme
     readonly property PwNode sink: Pipewire.defaultAudioSink
+    readonly property bool isMute: sink.audio.volume === 0
 
     color: theme.color.text_primary
     font.family: theme.font.family
@@ -14,9 +15,9 @@ Text {
 
     text: {
         if (!sink?.ready || !sink.audio)
-            return "--%"
+            return " --%"
 
-        return "%1%".arg(Math.round(sink.audio.volume * 100))
+        return " " + "%1%".arg(Math.round(sink.audio.volume * 100))
     }
 
     PwObjectTracker {

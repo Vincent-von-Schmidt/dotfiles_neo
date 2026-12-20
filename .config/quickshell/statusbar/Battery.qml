@@ -10,5 +10,5 @@ Text {
     font.family: theme.font.family
     font.pixelSize: theme.font.size
 
-    text: SystemInfo.batteryLevel
+    text: "󰂎 " + SystemInfo.batteryLevel
 }

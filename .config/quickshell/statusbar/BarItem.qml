@@ -45,7 +45,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.rightMargin: 5
-        spacing: 8
+        spacing: 4
 
         BarContainer {
             theme: root.theme
@@ -59,16 +59,32 @@ Rectangle {
                 theme: root.theme
                 interactive: root.interactive
             }
+        }
+
+        BarContainer {
+            theme: root.theme
+            color: soundWidget.isMute ? root.theme.color.disconnected : root.theme.color.background_sec
 
             Sound {
+                id: soundWidget
                 theme: root.theme
                 anchors.verticalCenter: parent.verticalCenter
             }
+        }
+
+        BarContainer {
+            theme: root.theme
+            color: SystemInfo.batteryCharging ? root.theme.color.connected : root.theme.color.background_sec
 
             Battery {
+                id: batteryWidget
                 theme: root.theme
                 anchors.verticalCenter: parent.verticalCenter
             }
+        }
+
+        BarContainer {
+            theme: root.theme
 
             ClockWidget {
                 theme: root.theme
