@@ -8,6 +8,7 @@
 - tldr
 - xone
 - alacritty
+- playerctl
 
 #### NeoVim
 - neovim
