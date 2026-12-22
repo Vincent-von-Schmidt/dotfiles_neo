@@ -10,10 +10,25 @@ Scope {
 
     required property var theme
     property int selectedIndex: 0
-    readonly property var mathPattern: /^([-+/*]*\(?\d+(\.\d+)?\)?)+$/
 
-    function isMathCheck(query: string): bool {
-        return mathPattern.test(query)
+    readonly property string query: searchInput.text.trim()
+    readonly property bool mathMode:
+        /^[\d\s+\-*\/%^().]+$/.test(query)
+        && /\d/.test(query)
+        && /[+\-*\/%^]/.test(query.replace(/^\s*[+-]/, ""))
+        && !/\/\/|\/\*/.test(query)
+
+    readonly property string mathResult: {
+        if (!mathMode)
+            return "";
+        try {
+            const value = eval(query.replace(/\^/g, "**"));
+            if (typeof value !== "number" || !isFinite(value) )
+                return "";
+            return String(parseFloat(value.toPrecision(12)));
+        } catch (e) {
+            return "";
+        }
     }
 
     IpcHandler {
@@ -34,6 +49,9 @@ Scope {
         values: {
             const allApplications = [...DesktopEntries.applications.values];
             const query = searchInput.text.trim().toLowerCase();
+
+            if (root.mathMode)
+                return [];
 
             if (query == "")
                 return allApplications.sort((a, b) => a.name.localeCompare(b.name));
@@ -86,7 +104,7 @@ Scope {
             y: Math.round(parent.height * 0.25) - 16
 
             width: 400
-            height: 500
+            height: root.mathMode ? 144 : 500 // 144 = 50 (height) * 2 + 12 (spacing) + 2 * 16 (margins)
 
             color: "transparent"
 
@@ -159,7 +177,12 @@ Scope {
                                 resultList.positionViewAtIndex(root.selectedIndex, ListView.Contain)
                             } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                                 event.accepted = true;
-                                if (root.selectedIndex >= 0) {
+                                if (root.mathMode) {
+                                    if (root.mathResult !== "") {
+                                        Quickshell.execDetached(["wl-copy", root.mathResult]);
+                                        launcher.visible = false;
+                                    }
+                                } else if (root.selectedIndex >= 0) {
                                     // todo: filter resultList content with custom model based on DesktopEntries
                                     const selectedApplication = filteredApps.values[root.selectedIndex]
                                     if (selectedApplication)
@@ -182,13 +205,15 @@ Scope {
 
                     radius: 4
 
-                    color: root.theme.color.background_main
+                    color: root.mathMode ? root.theme.color.active : root.theme.color.background_main
 
                     visible: false
 
                     ListView {
                         id: resultList
                         model: filteredApps
+
+                        visible: !root.mathMode
 
                         width: parent.width
                         height: parent.height
@@ -242,6 +267,22 @@ Scope {
                                 }
                             }
                         }
+                    }
+
+                    // math
+                    Text {
+                        visible: root.mathMode
+                        width: parent.width
+                        height: 50
+                        verticalAlignment: Text.AlignVCenter
+                        leftPadding: 16
+
+                        text: root.mathResult !== "" ? "= "  + root.mathResult : "..."
+                        color: root.theme.color.text_primary
+                        font.family: root.theme.font.family
+                        font.pixelSize: root.theme.font.size
+                        font.bold: root.selectedIndex === entry.index
+                        elide: Text.ElideRight
                     }
                 }
             }

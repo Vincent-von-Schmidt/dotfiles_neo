@@ -28,13 +28,13 @@ Singleton {
     readonly property QtObject config: QtObject {
         id: config
 
-        readonly property string statusbarScreen:           ""          // leave empty for all screens 
-        readonly property string notificationScreen:        "HDMI-A-1"   // leave empty for all screens 
-        readonly property string lockStatusbarScreen:       ""          // leave empty for all screens 
-        readonly property string lockLoginScreen:           "DP-2"          // leave empty for all screens 
-        readonly property string wallpaper_screen01:        "file:///home/vincent/Pictures/hollowknight.jpg" 
-        readonly property string wallpaper_screen02:        "file:///home/vincent/Pictures/art002e009288orig.jpg" 
-        readonly property string name_screen01:             "DP-2"
-        readonly property string name_screen02:             "HDMI-A-1"
+        readonly property string statusbarScreen:           "eDP-1"          // leave empty for all screens 
+        readonly property string notificationScreen:        "eDP-1"   // leave empty for all screens 
+        readonly property string lockStatusbarScreen:       "eDP-1"          // leave empty for all screens 
+        readonly property string lockLoginScreen:           "eDP-1"          // leave empty for all screens 
+        readonly property string wallpaper_screen01:        "file:///home/vincent/Pictures/sea_island.jpg" 
+        readonly property string wallpaper_screen02:        "file:///home/vincent/Pictures/mountain_fog.png" 
+        readonly property string name_screen01:             "eDP-1"
+        readonly property string name_screen02:             "DP-1"
     }
 }

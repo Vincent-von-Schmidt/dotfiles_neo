@@ -7,7 +7,7 @@ Text {
 
     required property var theme
     readonly property PwNode sink: Pipewire.defaultAudioSink
-    readonly property bool isMute: sink.audio.volume === 0
+    readonly property bool isMute: sink.audio.volume === 0 || sink.audio.muted
 
     color: theme.color.text_primary
     font.family: theme.font.family
