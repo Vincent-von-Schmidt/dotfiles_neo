@@ -15,6 +15,20 @@ hl.monitor({
         cm        = "auto",
 })
 
+hl.monitor({
+        output    = "eDP-1",
+        mode      = "preferred",
+        position  = "0x0",
+        scale     = "1",
+})
+
+hl.monitor({
+        output    = "DP-1",
+        mode      = "preferred",
+        position  = "0x1080",
+        scale     = "1",
+})
+
 -- fallback
 hl.monitor({
         output    = "",
