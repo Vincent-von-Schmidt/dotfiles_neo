@@ -1,6 +1,8 @@
+local theme = require("theme")
+
 hl.workspace_rule({
     workspace   = "name:V",
-    monitor     = "DP-1",
+    monitor     = theme.sec_screen,
     persistent  = true, 
     default     = true
 })
@@ -8,21 +10,21 @@ hl.workspace_rule({
 for i = 1, 10 do
     hl.workspace_rule({
         workspace   = i,
-        monitor     = "eDP-1",
+        monitor     = theme.main_screen,
     })
 end
 
 hl.workspace_rule({
     workspace   = "name:D1",
-    monitor     = "eDP-1",
+    monitor     = theme.main_screen,
 })
 
 hl.workspace_rule({
     workspace   = "name:D2",
-    monitor     = "DP-1",
+    monitor     = theme.sec_screen,
 })
 
 hl.workspace_rule({
     workspace   = "name:F",
-    monitor     = "eDP-1",
+    monitor     = theme.main_screen,
 })

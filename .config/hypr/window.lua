@@ -44,14 +44,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "rofi",
-    match = {
-        title = "Rofi",
-    },
-    float = true
-})
-
-hl.window_rule({
     name = "xwayland-video-bridge-fixes",
     match = {
         class = "xwaylandvideobridge"

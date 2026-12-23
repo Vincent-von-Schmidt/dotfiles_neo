@@ -1,27 +1,14 @@
-local terminal    = "alacritty"
-local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local theme = require("theme")
 
 local mainMod = "ALT" -- Sets "Windows" key as main modifier
-
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal, { 
-    float = true,
-    size = { "monitor_w / 2", "monitor_h / 2" }
-}))
 
 local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-
--- launcher
--- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show combi -modes combi -combi-modes \"drun,calc\""))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
@@ -59,7 +46,7 @@ hl.bind(mainMod .. " + D", function()
         hl.dispatch(hl.dsp.focus({ workspace = active_workspace }))
         show_desktop_toggle = false
     else
-        hl.dispatch(hl.dsp.focus({ monitor = "DP-2" }))
+        hl.dispatch(hl.dsp.focus({ monitor = theme.main_screen }))
         active_workspace = hl.get_active_workspace()
 
         hl.dispatch(hl.dsp.focus({ workspace = "name:D2" }))
@@ -113,6 +100,13 @@ hl.bind("ALT + Tab", function()
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot --mode region --clipboard-only"))
-hl.bind("SUPER + L", hl.dsp.exec_cmd("qs ipc call pam lock"))
-
+-- applications
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(theme.screenshot)) -- screenshot
+hl.bind("SUPER + L", hl.dsp.exec_cmd(theme.lock)) -- lock screen
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(theme.launcher)) -- launcher
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(theme.terminal)) -- terminal
+hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(theme.terminal, {  -- terminal
+    float = true,
+    size = { "monitor_w / 2", "monitor_h / 2" }
+}))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(theme.fileManager)) -- fileManager
