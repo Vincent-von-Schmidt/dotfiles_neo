@@ -38,14 +38,14 @@ end)
 hl.bind(mainMod .. " + SHIFT + plus" , hl.dsp.window.move({ workspace = "name:V" }))
 
 -- vertical sec workspace
-local focus_vertical_toggle = false
+local focus_sec_toggle = false
 hl.bind(mainMod .. " + numbersign", function()
-    if focus_vertical_toggle then
+    if focus_sec_toggle then
         hl.dispatch(hl.dsp.focus({ last = true }))
-        focus_vertical_toggle = false
+        focus_sec_toggle = false
     else
         hl.dispatch(hl.dsp.focus({ workspace = "name:#" }))
-        focus_vertical_toggle = true
+        focus_sec_toggle = true
     end
 end)
 hl.bind(mainMod .. " + SHIFT + numbersign" , hl.dsp.window.move({ workspace = "name:#" }))

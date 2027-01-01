@@ -1,7 +1,7 @@
 local M = {
     -- monitors
-    main_screen = "eDP-1",
-    sec_screen = "DP-1",
+    main_screen = "DP-2",
+    sec_screen = "HDMI-A-1",
 
     -- applications
     terminal = "alacritty",
