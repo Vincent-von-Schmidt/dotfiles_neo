@@ -102,6 +102,17 @@ hl.bind("XF86MonBrightnessDown", function()
     end 
 end, { locked = true, repeating = true })
 
+local asus_screenpad_toggle = true
+hl.bind("code:248", function()
+    if asus_screenpad_toggle then
+        hl.dispatch(hl.dsp.exec_cmd("brightnessctl --device asus_screenpad set 0%"))
+        asus_screenpad_toggle = false
+    else
+        hl.dispatch(hl.dsp.exec_cmd("brightnessctl --device asus_screenpad set 100%"))
+        asus_screenpad_toggle = true
+    end
+end)
+
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
